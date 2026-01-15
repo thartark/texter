@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextCraft Pro Simple Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; }
+        textarea, input, div[contenteditable] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #4F46E5;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        div[contenteditable] {
+            min-height: 100px;
+            background: #f8fafc;
+        }
+        .test-area {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px dashed #4F46E5;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4F46E5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 TextCraft Pro Simple Test</h1>
+    <p>Click in any field below. Toolbar should appear immediately.</p>
+    
+    <div class="test-area">
+        <h2>1. Textarea</h2>
+        <textarea placeholder="Click here...">Test text for TextCraft Pro</textarea>
+    </div>
+    
+    <div class="test-area">
+        <h2>2. Input Field</h2>
+        <input type="text" value="Click in this input field" placeholder="Type here...">
+    </div>
+    
+    <div class="test-area">
+        <h2>3. Content Editable (like Gmail)</h2>
+        <div contenteditable="true">
+            <p>This is a contenteditable div like Gmail uses.</p>
+            <p>Click here and type. TextCraft toolbar should appear.</p>
+        </div>
+    </div>
+    
+    <div class="test-area">
+        <h2>4. Debug Tools</h2>
+        <button onclick="testFocus()">Test Focus Detection</button>
+        <button onclick="showTextCraft()">Manually Show Toolbar</button>
+        <button onclick="checkConsole()">Check Console</button>
+        <button onclick="reloadPage()">Reload Page</button>
+        
+        <div id="debug" style="margin-top: 20px; padding: 15px; background: #f1f5f9; border-radius: 8px; font-family: monospace;">
+            Debug output will appear here
+        </div>
+    </div>
+    
+    <script>
+        function log(msg) {
+            const debug = document.getElementById('debug');
+            debug.innerHTML += `<div>${new Date().toLocaleTimeString()}: ${msg}</div>`;
+            debug.scrollTop = debug.scrollHeight;
+            console.log(msg);
+        }
+        
+        function testFocus() {
+            const active = document.activeElement;
+            log(`Active element: ${active.tagName} ${active.id || active.className || ''}`);
+            log(`Is text field: ${window.TextCraft?.isTextField?.(active) || 'unknown'}`);
+        }
+        
+        function showTextCraft() {
+            if (typeof showTextCraft === 'function') {
+                showTextCraft();
+                log('Called showTextCraft()');
+            } else {
+                log('showTextCraft() not available - extension not loaded?');
+            }
+        }
+        
+        function checkConsole() {
+            log('Checking TextCraft...');
+            if (window.TextCraft) {
+                log('✅ TextCraft instance found');
+                log(`Toolbar visible: ${window.TextCraft.isVisible}`);
+                log(`Has token: ${!!window.TextCraft.apiToken}`);
+            } else {
+                log('❌ TextCraft not found - extension not loaded');
+            }
+        }
+        
+        function reloadPage() {
+            location.reload();
+        }
+        
+        // Auto-log when toolbar appears
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.addedNodes) {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.id && node.id.includes('textcraft')) {
+                            log('✅ Toolbar added to page!');
+                        }
+                    });
+                }
+            });
+        });
+        
+        observer.observe(document.body, { childList: true, subtree: true });
+        
+        log('Page loaded. Click in any text field above.');
+    </script>
+</body>
+</html>

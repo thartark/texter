@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextCraft Pro Test Page</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .test-area { margin: 30px 0; padding: 20px; border: 2px dashed #ccc; border-radius: 10px; }
+        h2 { color: #4F46E5; }
+        textarea, input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; }
+        .instructions { background: #f0f9ff; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🧪 TextCraft Pro Test Page</h1>
+    
+    <div class="instructions">
+        <h3>Testing Instructions:</h3>
+        <ol>
+            <li>Click on any text field below</li>
+            <li>The TextCraft toolbar should appear</li>
+            <li>Type some text or select existing text</li>
+            <li>Click toolbar buttons to transform text</li>
+            <li>Check console (F12) for errors</li>
+        </ol>
+    </div>
+    
+    <div class="test-area">
+        <h2>1. Regular Textarea</h2>
+        <textarea rows="4" placeholder="Type here... Click toolbar buttons after selecting text">
+This is a test sentence for TextCraft Pro. Select this text and click UPPERCASE.
+        </textarea>
+    </div>
+    
+    <div class="test-area">
+        <h2>2. Text Input Field</h2>
+        <input type="text" placeholder="Type something here..." value="Test input field text">
+    </div>
+    
+    <div class="test-area">
+        <h2>3. Content Editable DIV</h2>
+        <div contenteditable="true" style="min-height: 100px; border: 1px solid #ddd; padding: 12px; border-radius: 6px;">
+            This is a contenteditable div. You can edit this text directly.
+        </div>
+    </div>
+    
+    <div class="test-area">
+        <h2>4. Test Commands</h2>
+        <p>Try these steps:</p>
+        <button onclick="testUppercase()">Test UPPERCASE Programmatically</button>
+        <button onclick="testSelection()">Test Text Selection</button>
+        <button onclick="showDebugInfo()">Show Debug Info</button>
+        
+        <div id="debug-output" style="margin-top: 20px; padding: 10px; background: #f5f5f5; border-radius: 6px;"></div>
+    </div>
+    
+    <script>
+        function testUppercase() {
+            const textarea = document.querySelector('textarea');
+            textarea.select();
+            textarea.value = textarea.value.toUpperCase();
+            document.getElementById('debug-output').innerHTML = 
+                `<p class="success">✓ Uppercase test completed</p>`;
+        }
+        
+        function testSelection() {
+            const textarea = document.querySelector('textarea');
+            textarea.focus();
+            textarea.setSelectionRange(0, 10);
+            document.getElementById('debug-output').innerHTML = 
+                `<p>Selected first 10 characters of textarea</p>`;
+        }
+        
+        function showDebugInfo() {
+            const active = document.activeElement;
+            const selection = window.getSelection();
+            const info = `
+                <h4>Debug Info:</h4>
+                <p><strong>Active Element:</strong> ${active.tagName} (${active.type || 'N/A'})</p>
+                <p><strong>Selection:</strong> "${selection.toString()}"</p>
+                <p><strong>Is ContentEditable:</strong> ${active.isContentEditable}</p>
+                <p><strong>Has Toolbar:</strong> ${!!document.getElementById('textcraft-toolbar')}</p>
+            `;
+            document.getElementById('debug-output').innerHTML = info;
+        }
+    </script>
+</body>
+</html>

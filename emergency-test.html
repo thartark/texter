@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMERGENCY TextCraft Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: black; color: lime; }
+        .test { margin: 20px 0; padding: 20px; border: 2px solid lime; }
+        textarea { width: 100%; padding: 15px; background: #222; color: lime; border: 1px solid lime; }
+        button { padding: 15px; margin: 10px; background: #222; color: lime; border: 2px solid lime; cursor: pointer; }
+        .stats { background: #111; padding: 20px; margin: 20px 0; border: 2px solid cyan; }
+        .stat { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>⚠️ EMERGENCY TEXT TEST ⚠️</h1>
+    
+    <div class="test">
+        <h2>TEST 1: Raw Text Processing</h2>
+        <textarea id="rawText" rows="6">Test  text  with  extra  spaces
+and
+
+multiple
+
+newlines.</textarea>
+        <br>
+        <button onclick="rawClean()">Raw Clean Test</button>
+        <button onclick="rawStats()">Raw Stats Test</button>
+        <div id="rawResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>TEST 2: Extension Detection</h2>
+        <button onclick="detectExtension()">Detect Extension</button>
+        <div id="detectResult"></div>
+    </div>
+    
+    <div id="emergencyStats" class="stats" style="display:none;">
+        <h2>📊 EMERGENCY STATS DISPLAY</h2>
+        <div id="emergencyStatsContent"></div>
+    </div>
+    
+    <script>
+        function rawClean() {
+            const text = document.getElementById('rawText').value;
+            const cleaned = text
+                .replace(/\s+/g, ' ')
+                .replace(/\n\s*\n/g, '\n\n')
+                .trim();
+            
+            document.getElementById('rawText').value = cleaned;
+            document.getElementById('rawResult').innerHTML = 
+                '<span style="color:cyan;">✓ CLEANED: Removed extra spaces/newlines</span>';
+        }
+        
+        function rawStats() {
+            const text = document.getElementById('rawText').value;
+            const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const chars = text.length;
+            
+            const statsDiv = document.getElementById('emergencyStats');
+            const contentDiv = document.getElementById('emergencyStatsContent');
+            
+            contentDiv.innerHTML = `
+                <div class="stat"><strong>Words:</strong> ${words}</div>
+                <div class="stat"><strong>Characters:</strong> ${chars}</div>
+                <div class="stat"><strong>Lines:</strong> ${text.split('\n').length}</div>
+                <div class="stat"><strong>Without spaces:</strong> ${text.replace(/\s/g, '').length}</div>
+            `;
+            
+            statsDiv.style.display = 'block';
+            document.getElementById('rawResult').innerHTML = 
+                '<span style="color:lime;">✓ STATS CALCULATED AND SHOWN BELOW</span>';
+        }
+        
+        function detectExtension() {
+            if (typeof TextCraft !== 'undefined') {
+                document.getElementById('detectResult').innerHTML = 
+                    '<span style="color:lime;">✓ EXTENSION LOADED: TextCraft object exists</span>';
+            } else {
+                document.getElementById('detectResult').innerHTML = 
+                    '<span style="color:red;">✗ EXTENSION NOT DETECTED: Reload extension</span>';
+            }
+        }
+        
+        // Auto-detect on load
+        setTimeout(detectExtension, 1000);
+    </script>
+</body>
+</html>
